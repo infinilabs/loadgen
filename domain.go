@@ -315,7 +315,7 @@ const TsLayout = "2006-01-02T15:04:05.000"
 
 func GetVariable(runtimeKV util.MapStr, key string) string {
 
-	if runtimeKV != nil {
+	if len(runtimeKV) > 0 {
 		x, err := runtimeKV.GetValue(key)
 		if err == nil {
 			return util.ToString(x)

@@ -241,6 +241,10 @@ POST http://localhost:8000/_bulk
 # },
 ```
 
+The example sends 1,000 documents per HTTP request. Each worker reuses its request body buffer across synchronous calls and releases its hold on buffers larger than 16 MiB before preparing the next request. This does not limit request size.
+
+Loadgen evaluates each placeholder on every repetition. Two occurrences of the same list variable draw independently and may return different values. Use `runtime_variables` for one value per request or `runtime_body_line_variables` for one value shared within each repetition. When comparing throughput, check client CPU and successful documents per second alongside HTTP requests per second.
+
 ### Response Assertions
 
 You can use the `assert` configuration to check the response values. `assert` now supports most of all the [condition checkers](https://docs.infinilabs.com/gateway/main/docs/references/flow/#condition-type) of INFINI Gateway.

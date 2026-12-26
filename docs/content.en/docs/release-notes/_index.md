@@ -12,6 +12,7 @@ Information about release notes of INFINI Loadgen is provided here.
 ### 🚀 Features  
 ### 🐛 Bug fix  
 ### ✈️ Improvements  
+- Reduce CPU time and allocations when rendering repeated bulk request bodies. Each variable occurrence still draws a fresh value unless a runtime variable overrides it.
 
 ## 1.30.1 (2025-12-19)
 ### ❌ Breaking changes  

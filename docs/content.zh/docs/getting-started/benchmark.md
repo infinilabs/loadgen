@@ -241,6 +241,10 @@ POST http://localhost:8000/_bulk
 # },
 ```
 
+这个例子每次 HTTP 请求发送 1,000 条文档。每个工作协程会在同步请求之间复用请求体缓冲区。超过 16 MiB 的缓冲区会在准备下一次请求前交还，单次请求体的大小不受这个阈值限制。
+
+每次重复都会重新计算占位符。同一个列表变量出现两次时会独立抽样，结果可能不同。若需要整个请求共享一个值，请使用 `runtime_variables`。若需要同一次重复内的多个字段共享一个值，请使用 `runtime_body_line_variables`。对比吞吐时，建议同时观察客户端 CPU、每秒成功写入的文档数和每秒 HTTP 请求数。
+
 ### 返回值判断
 
 每个 `requests` 配置可以通过 `assert` 来设置是否需要检查返回值。`assert` 功能支持 INFINI Gateway 的大部分[条件判断功能](https://infinilabs.cn/docs/latest/gateway/references/flow/#条件类型)。

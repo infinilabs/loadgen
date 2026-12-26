@@ -12,6 +12,7 @@ title: "版本历史"
 ### 🚀 Features  
 ### 🐛 Bug fix  
 ### ✈️ Improvements  
+- 减少批量请求重复渲染时的 CPU 开销和内存分配。未被运行时变量覆盖的列表占位符仍会逐次独立抽样。
 
 ## 1.30.1 (2025-12-19)
 ### ❌ Breaking changes  

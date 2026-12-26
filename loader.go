@@ -347,9 +347,11 @@ END:
 }
 
 func (v *RequestItem) prepareRequest(config *LoaderConfig, globalCtx util.MapStr, req *fasthttp.Request) {
-	//cleanup
+	// A worker owns its request until the synchronous exchange completes.
+	// Reuse its backing array, but drop unusually large bodies between requests.
+	req.BodyBufferEnabled = true
+	req.ReleaseBody(16 << 20)
 	req.Reset()
-	req.ResetBody()
 
 	if v.Request.BasicAuth != nil && v.Request.BasicAuth.Username != "" {
 		req.SetBasicAuth(v.Request.BasicAuth.Username, v.Request.BasicAuth.Password.Get())
@@ -462,7 +464,7 @@ func (v *RequestItem) prepareRequest(config *LoaderConfig, globalCtx util.MapStr
 
 				v.Request.bodyTemplate.ExecuteFuncStringExtend(bodyWriter, func(w io.Writer, tag string) (int, error) {
 					variable := GetVariable(runtimeVariables, tag)
-					return w.Write([]byte(variable))
+					return io.WriteString(w, variable)
 				})
 			} else {
 				bodyWriter.Write(util.UnsafeStringToBytes(body))
